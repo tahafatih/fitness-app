@@ -1,50 +1,124 @@
-# Welcome to your Expo app 👋
+# 🏋️ Fitness Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, high-performance React Native mobile app for personal workout tracking.
 
-## Get started
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 
-1. Install dependencies
+## ✨ Features
 
-   ```bash
-   npm install
-   ```
+- 📊 **Progress Charts** - Track your strength gains with 1RM analysis
+- 📅 **Workout History** - Calendar view of completed workouts
+- 🏆 **Hybrid Logging** - Simple or detailed set-by-set tracking
+- 📝 **Exercise Notes** - Add reminders for each exercise
+- 🌙 **Dark Mode** - Modern, eye-friendly dark theme
+- 📤 **Import/Export** - Share programs via JSON
 
-2. Start the app
+## 🚀 Getting Started
 
-   ```bash
-   npx expo start
-   ```
+### Prerequisites
 
-In the output, you'll find options to open the app in a
+- Node.js 18+
+- npm or yarn
+- Expo CLI (`npm install -g expo-cli`)
+- iOS Simulator (Mac) or Android Emulator
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Installation
 
 ```bash
-npm run reset-project
+# Clone the repository
+git clone <repo-url>
+cd fitness-app
+
+# Install dependencies
+npm install
+
+# Start the development server
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Running on Device
 
-## Learn more
+```bash
+# iOS Simulator
+npm run ios
 
-To learn more about developing your project with Expo, look at the following resources:
+# Android Emulator
+npm run android
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Physical Device (Development Build)
+npx expo run:ios --device
+npx expo run:android --device
+```
 
-## Join the community
+## 📱 Usage
 
-Join our community of developers creating universal apps.
+1. **Import a Program**: Go to Settings tab and paste your workout JSON
+2. **Track Workouts**: Tap an exercise to log sets, reps, and weight
+3. **Complete Days**: Mark exercises done and finish the workout
+4. **View Progress**: Check the History tab for charts and calendar
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📄 Program JSON Format
+
+```json
+{
+  "user": "Your Name",
+  "week_number": 1,
+  "start_date": "2026-01-06",
+  "program_type": "PPL",
+  "goals": {
+    "focus": "Strength",
+    "cardio_goal_min": 20
+  },
+  "days": [
+    {
+      "day": "Monday",
+      "type": "PUSH",
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "sets": 4,
+          "reps": 8,
+          "target_weight_kg": 80
+        }
+      ]
+    }
+  ]
+}
+```
+
+> ⚠️ **Important**: `start_date` should be set to the Monday of your training week.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Expo (Managed Workflow)
+- **Language**: TypeScript
+- **State**: React Context + AsyncStorage
+- **Animations**: React Native Reanimated
+- **Charts**: react-native-gifted-charts
+- **Calendar**: react-native-calendars
+
+## 📂 Project Structure
+
+```
+├── app/                    # Expo Router pages
+│   ├── (tabs)/             # Tab screens (Program, History, Settings)
+│   └── _layout.tsx         # Root layout
+├── components/             # UI components
+│   ├── history/            # Chart, Calendar
+│   ├── ui/                 # Icons, basic elements
+│   └── workout/            # DayCard, ExerciseRow
+├── context/                # WorkoutContext (global state)
+├── constants/              # Colors, spacing, theme
+├── lib/                    # AsyncStorage helpers
+└── types/                  # TypeScript definitions
+```
+
+## 📝 License
+
+MIT
+
+---
+
+Built with ❤️ using Expo & React Native
